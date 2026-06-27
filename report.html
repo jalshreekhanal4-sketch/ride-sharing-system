@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ride Sharing System Report</title>
+    <style>
+        body { font-family: Georgia, serif; margin: 40px; line-height: 1.4; }
+        h1, h2, h3 { font-family: Arial, sans-serif; }
+        pre { background: #f5f5f5; padding: 12px; border: 1px solid #ddd; overflow-x: auto; }
+        .section { margin-bottom: 24px; }
+        .citation { font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Ride Sharing System Implementation Report</h1>
+    <p>Author: [Student Name]</p>
+    <p>Course: [Course Name]</p>
+    <p>Date: 2026-06-27</p>
+
+    <div class="section">
+        <h2>Repository</h2>
+        <p>The implementation is stored in a Git repository at <code>/Users/jalshreekhanal/ride-sharing-system</code> and published on GitHub.</p>
+        <p><strong>GitHub repository:</strong> <a href="https://github.com/jalshreekhanal4-sketch/ride-sharing-system">https://github.com/jalshreekhanal4-sketch/ride-sharing-system</a></p>
+    </div>
+
+    <div class="section">
+        <h2>Introduction</h2>
+        <p>This report describes two implementations of a Ride Sharing System: one in C++ and one in Smalltalk. Both versions demonstrate the core object-oriented principles of encapsulation, inheritance, and polymorphism.</p>
+    </div>
+
+    <div class="section">
+        <h2>C++ Implementation</h2>
+        <p>The C++ implementation uses a class hierarchy rooted at an abstract base class, <code>Ride</code>. Derived classes <code>StandardRide</code> and <code>PremiumRide</code> override the <code>calculateFare()</code> method to compute ride-specific fares.</p>
+        <h3>Encapsulation</h3>
+        <p>Data members such as <code>rideID</code>, <code>pickupLocation</code>, <code>dropoffLocation</code>, <code>distance</code>, and <code>fare</code> are declared as protected or private. Public accessor methods provide controlled access to these fields.</p>
+        <h3>Inheritance</h3>
+        <p>Classes <code>StandardRide</code> and <code>PremiumRide</code> inherit from <code>Ride</code>. This reuse of shared ride structure and behavior reduces duplication.</p>
+        <h3>Polymorphism</h3>
+        <p>A collection of <code>std::shared_ptr&lt;Ride&gt;</code> stores different ride types. The program invokes <code>calculateFare()</code> and <code>rideDetails()</code> polymorphically on each ride object.</p>
+    </div>
+
+    <div class="section">
+        <h2>Smalltalk Implementation</h2>
+        <p>The Smalltalk implementation mirrors the design with a superclass <code>Ride</code> and subclasses <code>StandardRide</code> and <code>PremiumRide</code>. Smalltalk uses dynamic messaging to achieve runtime polymorphism.</p>
+        <h3>Encapsulation</h3>
+        <p>Instance variables are held within each object and are modified only by defined message methods, such as <code>rideID:</code> and <code>requestRide:</code>.</p>
+        <h3>Inheritance</h3>
+        <p>Subclassing is expressed with <code>Ride subclass: #StandardRide</code> and <code>Ride subclass: #PremiumRide</code>. The subclass methods override <code>calculateFare</code> to implement type-specific behavior.</p>
+        <h3>Polymorphism</h3>
+        <p>Objects of different ride classes are stored in the same collection. The code sends the <code>calculateFare</code> and <code>rideDetails</code> messages to every ride object, and the correct subclass implementation is executed dynamically.</p>
+    </div>
+
+    <div class="section">
+        <h2>Sample Output</h2>
+        <p>The following images show the C++ execution output and the Smalltalk system usage.</p>
+        <p><img src="screenshot_cpp.png" alt="C++ screenshot" width="600"></p>
+        <p><img src="screenshot_smalltalk.png" alt="Smalltalk screenshot" width="600"></p>
+    </div>
+
+    <div class="section citation">
+        <p>References</p>
+        <p>American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.).</p>
+    </div>
+</body>
+</html>
